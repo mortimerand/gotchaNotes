@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Columns3, Grid2X2, ImageOff } from "lucide-react";
+import { AssetIcon } from "@/components/asset-icon";
 import { useEffect, useState } from "react";
 import { EmptyState } from "@/components/empty-state";
 import type { Asset } from "@/features/assets/data";
@@ -25,17 +25,17 @@ export function GalleryBrowser({ assets }: { assets: Asset[] }) {
         <p className="text-sm text-muted">
           <span className="font-medium text-ink">{assets.length}</span> 张图片
         </p>
-        <div className="flex rounded-lg border border-line bg-white p-1" aria-label="图库布局">
+        <div className="flex rounded-lg border border-line bg-surface p-1" aria-label="图库布局">
           <button
             type="button"
             onClick={() => changeLayout("grid")}
             aria-label="规则网格"
             aria-pressed={layout === "grid"}
             className={`flex size-9 items-center justify-center rounded-md ${
-              layout === "grid" ? "bg-sage-100 text-sage-700" : "text-muted hover:text-ink"
+              layout === "grid" ? "bg-clay-100 text-clay-700" : "text-muted hover:text-ink"
             }`}
           >
-            <Grid2X2 className="size-4" aria-hidden="true" />
+            <AssetIcon name="grid" size={16} />
           </button>
           <button
             type="button"
@@ -43,10 +43,10 @@ export function GalleryBrowser({ assets }: { assets: Asset[] }) {
             aria-label="瀑布流"
             aria-pressed={layout === "masonry"}
             className={`flex size-9 items-center justify-center rounded-md ${
-              layout === "masonry" ? "bg-sage-100 text-sage-700" : "text-muted hover:text-ink"
+              layout === "masonry" ? "bg-clay-100 text-clay-700" : "text-muted hover:text-ink"
             }`}
           >
-            <Columns3 className="size-4" aria-hidden="true" />
+            <AssetIcon name="gallery" size={16} />
           </button>
         </div>
       </div>
@@ -78,7 +78,7 @@ export function GalleryBrowser({ assets }: { assets: Asset[] }) {
         </div>
       ) : (
         <EmptyState
-          icon={ImageOff}
+          illustration="leaf-cluster"
           title="暂无公开图片"
           description="上传并公开的图片资源会显示在这里，原始比例将被保留。"
         />

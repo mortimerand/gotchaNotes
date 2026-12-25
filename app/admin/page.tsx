@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 export default function AdminPage() {
   return (
     <main className="flex min-h-screen flex-col bg-canvas">
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="site-container flex h-[72px] items-center">
           <Brand />
         </div>
       </header>
       <div className="site-container flex flex-1 items-center justify-center py-12">
         <section className="surface-card w-full max-w-md p-8 text-center sm:p-10">
-          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-sage-100 text-sage-700">
+          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-clay-100 text-clay-700">
             <LockKeyhole className="size-6" aria-hidden="true" />
           </span>
           <h1 className="mt-6 text-2xl font-semibold">管理后台</h1>

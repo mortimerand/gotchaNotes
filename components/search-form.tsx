@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { AssetIcon } from "@/components/asset-icon";
 
 type SearchFormProps = {
   defaultValue?: string;
@@ -16,28 +16,25 @@ export function SearchForm({
   return (
     <form action="/search" role="search" className="relative w-full">
       {type !== "all" && <input type="hidden" name="type" value={type} />}
-      <Search
-        className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted ${
-          large ? "size-5" : "size-[18px]"
-        }`}
-        aria-hidden="true"
-      />
+      <span className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 ${large ? "size-5" : "size-[18px]"}`}>
+        <AssetIcon name="search" size={large ? 20 : 18} />
+      </span>
       <input
         type="search"
         name="q"
         defaultValue={defaultValue}
         placeholder={placeholder}
         aria-label="搜索关键词"
-        className={`w-full rounded-xl border border-line bg-white pl-11 pr-14 text-sm text-ink outline-none transition placeholder:text-muted/75 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 ${
+        className={`w-full rounded-xl border border-line bg-surface pl-11 pr-14 text-sm text-ink outline-none transition placeholder:text-muted/75 focus:border-clay-500 focus:ring-2 focus:ring-clay-100 ${
           large ? "h-14 text-base shadow-card" : "h-11"
         }`}
       />
       <button
         type="submit"
-        className="absolute right-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sage-100 hover:text-sage-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500"
+        className="absolute right-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-clay-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-500"
         aria-label="提交搜索"
       >
-        <Search className="size-[18px]" aria-hidden="true" />
+        <AssetIcon name="search" size={18} />
       </button>
     </form>
   );

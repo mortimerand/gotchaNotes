@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { AssetIcon } from "@/components/asset-icon";
 import type { Demo } from "@/features/demos/data";
 
 export function DemoCard({ demo }: { demo: Demo }) {
   return (
-    <article className="surface-card group overflow-hidden transition hover:border-sage-300 hover:shadow-md">
+    <article className="surface-card group overflow-hidden transition hover:border-clay-300 hover:shadow-md">
       {demo.cover && (
-        <div className="relative aspect-[16/8] overflow-hidden bg-sage-800">
+        <div className="relative aspect-[16/8] overflow-hidden bg-clay-800">
           <Image
             src={demo.cover}
             alt=""
@@ -26,13 +26,13 @@ export function DemoCard({ demo }: { demo: Demo }) {
             className="icon-button -mr-2 -mt-2 size-9 shrink-0"
             aria-label={`在新窗口打开${demo.title}`}
           >
-            <ExternalLink className="size-4" aria-hidden="true" />
+            <AssetIcon name="external" size={16} />
           </a>
         </div>
         <p className="mt-2 text-sm leading-6 text-muted">{demo.summary}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {demo.tags.map((tag) => (
-            <span key={tag} className="rounded-md bg-sage-50 px-2 py-1 text-xs text-sage-700">
+            <span key={tag} className="rounded-md bg-clay-50 px-2 py-1 text-xs text-clay-700">
               {tag}
             </span>
           ))}

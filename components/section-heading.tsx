@@ -15,7 +15,7 @@ export function SectionHeading({ id, title, href, linkLabel = "查看全部" }: 
       {href && (
         <Link
           href={href}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm text-muted transition-colors hover:text-sage-700"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm text-muted transition-colors hover:text-clay-700"
         >
           {linkLabel}
           <ArrowRight className="size-4" aria-hidden="true" />

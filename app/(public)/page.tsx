@@ -1,4 +1,3 @@
-import { Beaker, FileText } from "lucide-react";
 import { CategoryCard } from "@/components/category-card";
 import { DemoCard } from "@/components/demo-card";
 import { EmptyState } from "@/components/empty-state";
@@ -36,7 +35,7 @@ export default function HomePage() {
           </div>
         ) : (
           <EmptyState
-            icon={FileText}
+            illustration="ginkgo"
             title="暂无已发布笔记"
             description="笔记发布后会按更新时间显示在这里。"
             actionHref="/notes"
@@ -56,7 +55,7 @@ export default function HomePage() {
           </div>
         ) : (
           <EmptyState
-            icon={Beaker}
+            illustration="leaf-cluster"
             title="暂无已发布项目"
             description="实验项目发布后会显示在这里。"
             actionHref="/lab"

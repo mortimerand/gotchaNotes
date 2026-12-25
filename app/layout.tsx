@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#F7F6F0",
+  themeColor: "#FAF6EF",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

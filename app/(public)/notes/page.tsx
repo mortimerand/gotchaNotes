@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SearchForm } from "@/components/search-form";
-import { notes } from "@/features/notes/data";
+import { getNoteSearchText, notes } from "@/features/notes/data";
 import { NotesBrowser } from "@/features/notes/notes-browser";
 import { categories } from "@/features/taxonomy/data";
 
@@ -23,7 +23,7 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
     const inCategory = !activeCategory || note.category === activeCategory.name;
     const matchesQuery =
       !normalizedQuery ||
-      [note.title, note.excerpt, ...note.tags].some((value) =>
+      [note.title, note.excerpt, note.category, getNoteSearchText(note.slug), ...note.tags].some((value) =>
         value.toLocaleLowerCase("zh-CN").includes(normalizedQuery),
       );
     return inCategory && matchesQuery;

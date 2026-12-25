@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FileText, Folder, Grid2X2, List } from "lucide-react";
+import { AssetIcon } from "@/components/asset-icon";
 import { useEffect, useState } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { NoteCard } from "@/components/note-card";
@@ -42,11 +42,11 @@ export function NotesBrowser({
           href="/notes"
           className={`flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm ${
             !activeCategory
-              ? "bg-sage-100 font-medium text-sage-700"
-              : "text-muted hover:bg-sage-50 hover:text-ink"
+              ? "bg-clay-100 font-medium text-clay-700"
+              : "text-muted hover:bg-clay-50 hover:text-ink"
           }`}
         >
-          <Folder className="size-4" aria-hidden="true" />
+          <AssetIcon name="folder" size={16} />
           <span className="flex-1">全部笔记</span>
           <span className="text-xs">{allNotes.length}</span>
         </Link>
@@ -60,11 +60,11 @@ export function NotesBrowser({
                 aria-current={activeCategory === category.slug ? "page" : undefined}
                 className={`flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm ${
                   activeCategory === category.slug
-                    ? "bg-sage-100 font-medium text-sage-700"
-                    : "text-muted hover:bg-sage-50 hover:text-ink"
+                    ? "bg-clay-100 font-medium text-clay-700"
+                    : "text-muted hover:bg-clay-50 hover:text-ink"
                 }`}
               >
-                <Folder className="size-4" aria-hidden="true" />
+                <AssetIcon name="folder" size={16} />
                 <span className="flex-1">{category.name}</span>
                 <span className="text-xs">{count}</span>
               </Link>
@@ -78,17 +78,17 @@ export function NotesBrowser({
           <p className="text-sm text-muted">
             <span className="font-medium text-ink">{visibleNotes.length}</span> 篇笔记
           </p>
-          <div className="flex rounded-lg border border-line bg-white p-1" aria-label="笔记布局">
+          <div className="flex rounded-lg border border-line bg-surface p-1" aria-label="笔记布局">
             <button
               type="button"
               onClick={() => changeLayout("grid")}
               aria-label="网格视图"
               aria-pressed={layout === "grid"}
               className={`flex size-9 items-center justify-center rounded-md ${
-                layout === "grid" ? "bg-sage-100 text-sage-700" : "text-muted hover:text-ink"
+                layout === "grid" ? "bg-clay-100 text-clay-700" : "text-muted hover:text-ink"
               }`}
             >
-              <Grid2X2 className="size-4" aria-hidden="true" />
+              <AssetIcon name="grid" size={16} />
             </button>
             <button
               type="button"
@@ -96,10 +96,10 @@ export function NotesBrowser({
               aria-label="列表视图"
               aria-pressed={layout === "list"}
               className={`flex size-9 items-center justify-center rounded-md ${
-                layout === "list" ? "bg-sage-100 text-sage-700" : "text-muted hover:text-ink"
+                layout === "list" ? "bg-clay-100 text-clay-700" : "text-muted hover:text-ink"
               }`}
             >
-              <List className="size-4" aria-hidden="true" />
+              <AssetIcon name="list" size={16} />
             </button>
           </div>
         </div>
@@ -108,7 +108,7 @@ export function NotesBrowser({
           <Link
             href="/notes"
             className={`flex min-h-10 shrink-0 items-center rounded-lg px-4 text-sm ${
-              !activeCategory ? "bg-sage-700 text-white" : "border border-line bg-white text-muted"
+              !activeCategory ? "bg-clay-700 text-white" : "border border-line bg-surface text-muted"
             }`}
           >
             全部
@@ -119,8 +119,8 @@ export function NotesBrowser({
               href={`/notes?category=${category.slug}`}
               className={`flex min-h-10 shrink-0 items-center rounded-lg px-4 text-sm ${
                 activeCategory === category.slug
-                  ? "bg-sage-700 text-white"
-                  : "border border-line bg-white text-muted"
+                  ? "bg-clay-700 text-white"
+                  : "border border-line bg-surface text-muted"
               }`}
             >
               {category.name}
@@ -136,7 +136,7 @@ export function NotesBrowser({
           </div>
         ) : (
           <EmptyState
-            icon={FileText}
+            illustration="ginkgo"
             title={activeCategory ? "该分类暂无已发布笔记" : hasQuery ? "没有找到相关笔记" : "暂无已发布笔记"}
             description="已发布且公开的笔记会显示在这里。"
             actionHref={activeCategory || hasQuery ? "/notes" : undefined}

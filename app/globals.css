@@ -23,11 +23,11 @@
 
   a,
   button {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-500 focus-visible:ring-offset-2;
   }
 
   ::selection {
-    @apply bg-sage-200 text-sage-800;
+    @apply bg-clay-200 text-clay-800;
   }
 }
 
@@ -37,19 +37,19 @@
   }
 
   .surface-card {
-    @apply rounded-xl border border-line/90 bg-white shadow-card;
+    @apply rounded-2xl border border-line bg-surface shadow-card;
   }
 
   .primary-button {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-sage-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-sage-800;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-clay-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-clay-700;
   }
 
   .secondary-button {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-sage-300 hover:bg-sage-50 hover:text-sage-700;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-clay-300 hover:bg-clay-50 hover:text-clay-700;
   }
 
   .icon-button {
-    @apply inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sage-100 hover:text-sage-700;
+    @apply inline-flex size-11 items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-clay-100 hover:text-clay-700;
   }
 
   .page-title {
@@ -58,5 +58,105 @@
 
   .page-description {
     @apply mt-2 text-sm leading-6 text-muted;
+  }
+}
+
+
+@layer components {
+  .note-content {
+    @apply break-words text-[15px] leading-7 text-ink;
+  }
+
+  .note-content > :first-child {
+    @apply mt-0;
+  }
+
+  .note-content h1 {
+    @apply mb-5 mt-10 text-2xl font-semibold leading-tight tracking-tight;
+  }
+
+  .note-content h2 {
+    @apply mb-4 mt-10 text-xl font-semibold leading-tight tracking-tight;
+  }
+
+  .note-content h3 {
+    @apply mb-3 mt-8 text-lg font-semibold leading-tight;
+  }
+
+  .note-content h4 {
+    @apply mb-3 mt-6 text-base font-semibold;
+  }
+
+  .note-content p {
+    @apply my-4;
+  }
+
+  .note-content ul {
+    @apply my-4 list-disc space-y-1.5 pl-6;
+  }
+
+  .note-content ol {
+    @apply my-4 list-decimal space-y-1.5 pl-6;
+  }
+
+  .note-content li::marker {
+    @apply text-clay-600;
+  }
+
+  .note-content strong {
+    @apply font-semibold;
+  }
+
+  .note-content a {
+    @apply rounded-sm font-medium text-clay-700 underline decoration-clay-300 underline-offset-4 hover:text-clay-800;
+  }
+
+  .note-content hr {
+    @apply my-8 border-line;
+  }
+
+  .note-content blockquote {
+    @apply my-6 rounded-r-xl border-l-4 border-clay-200 bg-clay-50 px-4 py-3 text-muted;
+  }
+
+  .note-content blockquote p {
+    @apply my-1;
+  }
+
+  .note-content img {
+    @apply mx-auto my-6 h-auto max-w-full rounded-xl border border-line bg-surface;
+  }
+
+  .note-content code {
+    @apply rounded bg-clay-50 px-1.5 py-0.5 font-mono text-[0.9em];
+  }
+
+  .note-content pre {
+    @apply my-6 overflow-x-auto rounded-xl bg-ink p-4 text-sm leading-6 text-surface;
+  }
+
+  .note-content pre code {
+    @apply bg-transparent p-0;
+  }
+
+  .note-content .table-scroll {
+    @apply my-6 overflow-x-auto rounded-xl border border-line;
+  }
+
+  .note-content table {
+    @apply w-full min-w-[640px] border-collapse bg-surface text-left text-sm leading-6;
+  }
+
+  .note-content th {
+    @apply bg-clay-50 font-semibold;
+  }
+
+  .note-content th,
+  .note-content td {
+    @apply border-b border-line px-4 py-3 align-top;
+  }
+
+  .note-content tr:last-child td {
+    @apply border-b-0;
   }
 }

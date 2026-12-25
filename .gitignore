@@ -1,3 +1,4 @@
+## bulid
 node_modules/
 .next/
 out/
@@ -14,3 +15,7 @@ logs/
 deploy/servers.yml
 deploy/nginx-trichubby.server.conf
 docs/服务器情况.md
+
+## notes
+content/
+public/assets/notes/

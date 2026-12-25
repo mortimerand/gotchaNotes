@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SearchX } from "lucide-react";
 import { DemoCard } from "@/components/demo-card";
 import { EmptyState } from "@/components/empty-state";
 import { NoteCard } from "@/components/note-card";
 import { SearchForm } from "@/components/search-form";
 import { assets } from "@/features/assets/data";
 import { demos } from "@/features/demos/data";
-import { notes } from "@/features/notes/data";
+import { getNoteSearchText, notes } from "@/features/notes/data";
 
 export const metadata: Metadata = {
   title: "搜索",
@@ -40,7 +39,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     values.some((value) => value.toLocaleLowerCase("zh-CN").includes(normalizedQuery));
 
   const matchedNotes = query && (type === "all" || type === "notes")
-    ? notes.filter((note) => matches(note.title, note.excerpt, note.category, ...note.tags))
+    ? notes.filter((note) =>
+        matches(note.title, note.excerpt, note.category, getNoteSearchText(note.slug), ...note.tags),
+      )
     : [];
   const matchedAssets = query && (type === "all" || type === "assets")
     ? assets.filter((asset) => matches(asset.title, asset.altText, asset.category, ...asset.tags))
@@ -74,8 +75,8 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               aria-current={type === filter.value ? "page" : undefined}
               className={`flex min-h-10 shrink-0 items-center rounded-lg px-4 text-sm ${
                 type === filter.value
-                  ? "bg-sage-700 font-medium text-white"
-                  : "border border-line bg-white text-muted hover:border-sage-300 hover:text-ink"
+                  ? "bg-clay-700 font-medium text-white"
+                  : "border border-line bg-surface text-muted hover:border-clay-300 hover:text-ink"
               }`}
             >
               {filter.label}
@@ -132,7 +133,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           </div>
         ) : (
           <EmptyState
-            icon={SearchX}
+            illustration="ginkgo"
             title={query ? "没有找到相关内容" : "输入关键词开始搜索"}
             description={
               query

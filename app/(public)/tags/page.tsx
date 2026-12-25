@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Tags } from "lucide-react";
 import { EmptyState } from "@/components/empty-state";
 import { assets } from "@/features/assets/data";
 import { demos } from "@/features/demos/data";
@@ -31,7 +30,7 @@ export default function TagsPage() {
               <Link
                 key={tag}
                 href={`/search?q=${encodeURIComponent(tag)}`}
-                className="inline-flex min-h-11 items-center rounded-lg border border-line bg-sage-50 px-4 text-sm text-sage-700 hover:border-sage-300 hover:bg-sage-100"
+                className="inline-flex min-h-11 items-center rounded-lg border border-line bg-clay-50 px-4 text-sm text-clay-700 hover:border-clay-300 hover:bg-clay-100"
               >
                 # {tag}
               </Link>
@@ -39,7 +38,7 @@ export default function TagsPage() {
           </div>
         ) : (
           <EmptyState
-            icon={Tags}
+            illustration="fern"
             title="暂无标签"
             description="内容添加标签后，可从这里进行跨类型检索。"
           />

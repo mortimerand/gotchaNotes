@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, UserRound, X } from "lucide-react";
 import { useState } from "react";
+import { AssetIcon } from "@/components/asset-icon";
 import { Brand } from "@/components/brand";
 
 const navigation = [
@@ -22,7 +22,7 @@ export function SiteHeader() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/95 shadow-header backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-line bg-surface/95 shadow-header backdrop-blur">
       <div className="site-container flex h-[72px] items-center justify-between gap-5">
         <Brand />
 
@@ -32,10 +32,10 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`relative flex h-full items-center px-4 text-[15px] transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors ${
+              className={`flex h-10 items-center rounded-[10px] px-4 text-[15px] transition-colors ${
                 isActive(item.href)
-                  ? "font-medium text-sage-700 after:bg-sage-600"
-                  : "text-muted after:bg-transparent hover:text-ink"
+                  ? "bg-clay-100 font-medium text-clay-700"
+                  : "text-muted hover:bg-clay-50 hover:text-ink"
               }`}
             >
               {item.label}
@@ -46,13 +46,13 @@ export function SiteHeader() {
         <div className="flex items-center gap-0.5">
           <Link
             href="/search"
-            className={`icon-button ${pathname === "/search" ? "bg-sage-100 text-sage-700" : ""}`}
+            className={`icon-button ${pathname === "/search" ? "bg-clay-100" : ""}`}
             aria-label="搜索"
           >
-            <Search className="size-[19px]" aria-hidden="true" />
+            <AssetIcon name="search" size={20} />
           </Link>
           <Link href="/admin" className="icon-button" aria-label="管理入口">
-            <UserRound className="size-[19px]" aria-hidden="true" />
+            <AssetIcon name="user" size={20} />
           </Link>
           <button
             type="button"
@@ -62,11 +62,7 @@ export function SiteHeader() {
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? (
-              <X className="size-5" aria-hidden="true" />
-            ) : (
-              <Menu className="size-5" aria-hidden="true" />
-            )}
+            <AssetIcon name={menuOpen ? "close" : "menu"} size={20} />
           </button>
         </div>
       </div>
@@ -74,7 +70,7 @@ export function SiteHeader() {
       {menuOpen && (
         <nav
           id="mobile-navigation"
-          className="border-t border-line bg-white px-5 py-3 md:hidden"
+          className="border-t border-line bg-surface px-5 py-3 md:hidden"
           aria-label="移动端主导航"
         >
           <div className="mx-auto grid max-w-site grid-cols-2 gap-2">
@@ -84,10 +80,10 @@ export function SiteHeader() {
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`flex min-h-11 items-center rounded-lg px-4 text-sm ${
+                className={`flex min-h-11 items-center rounded-[10px] px-4 text-sm ${
                   isActive(item.href)
-                    ? "bg-sage-100 font-medium text-sage-700"
-                    : "text-muted hover:bg-sage-50 hover:text-ink"
+                    ? "bg-clay-100 font-medium text-clay-700"
+                    : "text-muted hover:bg-clay-50 hover:text-ink"
                 }`}
               >
                 {item.label}

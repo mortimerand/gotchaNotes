@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Beaker } from "lucide-react";
 import { DemoCard } from "@/components/demo-card";
 import { EmptyState } from "@/components/empty-state";
 import { SearchForm } from "@/components/search-form";
@@ -31,7 +30,7 @@ export default function LabPage() {
           </div>
         ) : (
           <EmptyState
-            icon={Beaker}
+            illustration="leaf-cluster"
             title="暂无已发布项目"
             description="可嵌入或独立打开的实验项目发布后会显示在这里。"
           />
