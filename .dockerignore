@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+uploads
+logs
+docs
+*.log
+Dockerfile
+compose.yaml
+deploy

@@ -1,0 +1,24 @@
+name: gotchanotes
+
+services:
+  app:
+    image: ${GOTCHANOTES_IMAGE:?Set GOTCHANOTES_IMAGE to an immutable image tag}
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      SITE_URL: https://trichubby.cn
+      DATABASE_URL: postgresql://${POSTGRES_USER:?Set POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@pg:5432/${POSTGRES_DB:?Set POSTGRES_DB}
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks:
+      - shared-postgres
+    mem_limit: 700m
+    cpus: 1.0
+
+networks:
+  shared-postgres:
+    external: true
+    name: lifeinplan-net

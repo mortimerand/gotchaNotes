@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  a,
+  button,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2;
+  }
+
+  ::selection {
+    @apply bg-sage-200 text-sage-800;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10;
+  }
+
+  .surface-card {
+    @apply rounded-xl border border-line/90 bg-white shadow-card;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-sage-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-sage-800;
+  }
+
+  .secondary-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-sage-300 hover:bg-sage-50 hover:text-sage-700;
+  }
+
+  .icon-button {
+    @apply inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sage-100 hover:text-sage-700;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-ink sm:text-[28px];
+  }
+
+  .page-description {
+    @apply mt-2 text-sm leading-6 text-muted;
+  }
+}
